@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: signal-ai-backend:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - ARTIFACT_DIR=/mvp/artifacts
+      - ANOMALY_THRESHOLD=0.6
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    image: signal-ai-frontend:latest
+    ports:
+      - "3000:80"
